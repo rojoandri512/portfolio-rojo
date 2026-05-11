@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrianina Rojovolatiana | AI Content Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D0D0D;
+  --bg2:#111;
+  --bg3:#161616;
+  --gold:#C9A96E;
+  --gold-dim:rgba(201,169,110,0.1);
+  --white:#EDEAE4;
+  --grey:#5A5550;
+  --border:rgba(255,255,255,0.06);
+  --border-gold:rgba(201,169,110,0.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;font-weight:300;line-height:1.6}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 3rem;
+  background:rgba(13,13,13,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.15rem;color:var(--gold);text-decoration:none;letter-spacing:0.03em;
+}
+.nav-menu{display:flex;gap:0.2rem;list-style:none}
+.nav-menu a{
+  font-size:11px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--grey);text-decoration:none;padding:0.4rem 1rem;
+  border-radius:2px;transition:all 0.25s;
+}
+.nav-menu a:hover{color:var(--white);background:rgba(255,255,255,0.04)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:0 3rem;
+  padding-top:4rem;
+  gap:5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;
+  top:0;right:0;width:50%;height:100%;
+  background:linear-gradient(135deg,transparent 60%,rgba(201,169,110,0.03));
+  pointer-events:none;
+}
+.hero-text{}
+.hero-greeting{
+  font-size:10px;font-weight:500;letter-spacing:0.4em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;
+}
+.hero-greeting::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.hero-h1{
+  font-size:clamp(2.8rem,4.5vw,5rem);
+  font-weight:300;line-height:1;
+  letter-spacing:-0.02em;margin-bottom:0.2rem;
+}
+.hero-h1 span{
+  display:block;font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.15em;color:var(--gold);
+}
+.hero-role{
+  font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--grey);margin:2rem 0;line-height:2;
+}
+.hero-desc{
+  font-size:15px;line-height:1.9;color:#6A6460;
+  max-width:460px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  padding:11px 24px;text-decoration:none;transition:all 0.25s;display:inline-block;
+}
+.btn-primary{
+  background:var(--gold);color:#0D0D0D;
+}
+.btn-primary:hover{background:#B8975A}
+.btn-ghost{
+  border:1px solid var(--border-gold);color:var(--gold);
+}
+.btn-ghost:hover{background:var(--gold-dim)}
+
+.hero-img-col{position:relative;display:flex;justify-content:center}
+.hero-img-frame{
+  position:relative;width:100%;max-width:400px;
+}
+.hero-img-frame::before{
+  content:'';position:absolute;
+  inset:-1px;background:linear-gradient(135deg,var(--gold) 0%,transparent 50%);
+  opacity:0.2;z-index:0;
+}
+.hero-img-frame img{
+  width:100%;aspect-ratio:3/4;
+  object-fit:cover;object-position:center top;
+  position:relative;z-index:1;
+  display:block;
+  filter:contrast(1.05) brightness(0.95);
+}
+.hero-socials{
+  position:absolute;bottom:-1rem;left:-2rem;z-index:2;
+  background:var(--bg2);border:1px solid var(--border);
+  padding:1rem 1.5rem;
+}
+.hero-socials p{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--grey);margin-bottom:0.5rem}
+.hero-socials a{
+  font-size:11px;color:var(--gold);text-decoration:none;
+  border-bottom:1px solid rgba(201,169,110,0.2);
+  padding-bottom:1px;transition:border-color 0.3s;
+}
+.hero-socials a:hover{border-color:var(--gold)}
+
+/* ── ABOUT ── */
+.about{
+  padding:8rem 3rem;max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:start;
+}
+.about-img{position:relative}
+.about-img img{
+  width:100%;aspect-ratio:4/5;
+  object-fit:cover;object-position:center top;
+  display:block;filter:grayscale(15%);
+}
+.about-img::after{
+  content:'';position:absolute;bottom:-1rem;right:-1rem;
+  width:60%;height:60%;
+  border:1px solid var(--border-gold);
+  pointer-events:none;z-index:-1;
+}
+.about-content{}
+.sec-tag{
+  font-size:9px;font-weight:500;letter-spacing:0.45em;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;
+}
+.sec-tag::before{content:'';display:block;width:22px;height:1px;background:var(--gold)}
+.about-title{
+  font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;
+  line-height:1.2;margin-bottom:2rem;
+}
+.about-title em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)}
+.about-text{font-size:14px;line-height:2;color:#6A6460;margin-bottom:1.2rem}
+.about-text strong{color:var(--white);font-weight:400}
+
+/* ── SKILLS TERMINAL ── */
+.skills-sec{background:var(--bg2);padding:8rem 3rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.skills-inner{max-width:1200px;margin:0 auto}
+.skills-header{margin-bottom:3rem}
+
+.terminal{background:#0A0A0A;border:1px solid var(--border);overflow:hidden;margin-top:3rem}
+.terminal-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:0.9rem 1.5rem;background:#111;
+  border-bottom:1px solid var(--border);
+}
+.tdot{width:10px;height:10px;border-radius:50%}
+.tdot:nth-child(1){background:#FF5F57}
+.tdot:nth-child(2){background:#FFBD2E}
+.tdot:nth-child(3){background:#28CA41}
+.tbar-title{font-size:11px;color:var(--grey);margin:0 auto;letter-spacing:0.15em}
+
+.terminal-prompt{
+  padding:1.5rem 2rem;border-bottom:1px solid var(--border);
+  font-size:12px;font-family:monospace;color:var(--grey);
+}
+.terminal-prompt .p-user{color:var(--gold)}
+.terminal-prompt .p-path{color:#4A9A6A}
+
+.skills-list{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+}
+.sk{background:#0A0A0A;padding:2rem 1.8rem;transition:background 0.25s}
+.sk:hover{background:#111}
+.sk-num{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:2.2rem;color:rgba(201,169,110,0.25);
+  display:block;margin-bottom:0.8rem;line-height:1;
+}
+.sk-name{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--white);margin-bottom:0.5rem}
+.sk-desc{font-size:12px;line-height:1.8;color:#484440}
+
+.tools-bar{
+  padding:1.2rem 2rem;display:flex;flex-wrap:wrap;gap:6px;
+  border-top:1px solid var(--border);
+}
+.tool{
+  font-size:9px;letter-spacing:0.1em;color:var(--grey);
+  border:1px solid var(--border);padding:5px 12px;
+  transition:all 0.25s;cursor:default;
+}
+.tool:hover{color:var(--gold);border-color:var(--border-gold);background:var(--gold-dim)}
+
+/* ── PORTFOLIO ── */
+.portfolio-sec{padding:8rem 3rem;max-width:1400px;margin:0 auto}
+.port-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5rem;flex-wrap:wrap;gap:1rem}
+.port-note{font-size:11px;letter-spacing:0.15em;color:var(--grey)}
+
+/* Project cards — comme le portfolio de référence */
+.projects{display:flex;flex-direction:column;gap:4rem}
+
+.project-card{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;border:1px solid var(--border);
+  transition:border-color 0.3s;overflow:hidden;
+}
+.project-card:hover{border-color:var(--border-gold)}
+.project-card.reverse{direction:rtl}
+.project-card.reverse > *{direction:ltr}
+
+.project-img{
+  position:relative;overflow:hidden;cursor:pointer;
+  aspect-ratio:4/3;
+}
+.project-img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  filter:brightness(0.85);
+}
+.project-img:hover img{transform:scale(1.04);filter:brightness(1)}
+.project-img-tall{aspect-ratio:3/4}
+
+.project-info{
+  padding:3rem;display:flex;flex-direction:column;
+  justify-content:center;background:var(--bg2);
+}
+.project-category{
+  font-size:9px;font-weight:500;letter-spacing:0.4em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1rem;
+}
+.project-title{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;
+  color:var(--white);margin-bottom:1.2rem;line-height:1.1;
+}
+.project-desc{font-size:13px;line-height:1.9;color:#5A5550;margin-bottom:2rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2rem}
+.ptag{
+  font-size:9px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--grey);border:1px solid var(--border);
+  padding:4px 12px;
+}
+.project-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  border-bottom:1px solid rgba(201,169,110,0.2);
+  padding-bottom:3px;width:fit-content;
+  transition:border-color 0.3s;
+}
+.project-link:hover{border-color:var(--gold)}
+.project-link::after{content:'→';transition:transform 0.3s}
+.project-link:hover::after{transform:translateX(4px)}
+
+/* Client badge */
+.client-note{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;letter-spacing:0.12em;color:var(--grey);
+  margin-bottom:1.5rem;
+}
+.client-note a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,169,110,0.25);padding-bottom:1px;transition:border-color 0.3s}
+.client-note a:hover{border-color:var(--gold)}
+.cdot{width:4px;height:4px;border-radius:50%;background:var(--gold);display:inline-block;flex-shrink:0}
+
+/* Multi-image grid inside card */
+.project-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;height:100%}
+.project-img-grid img{width:100%;height:100%;object-fit:cover;filter:brightness(0.85);transition:filter 0.3s}
+.project-img-grid img:hover{filter:brightness(1)}
+
+/* ── CONTACT / FOOTER ── */
+.contact-sec{
+  padding:7rem 3rem;
+  border-top:1px solid var(--border);
+  background:var(--bg2);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:4rem;
+}
+.contact-left .sec-tag{margin-bottom:1.5rem}
+.contact-title{
+  font-size:clamp(2rem,4vw,4rem);font-weight:300;line-height:1;
+}
+.contact-title em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)}
+.contact-right{display:flex;flex-direction:column;gap:1.5rem}
+.contact-line{
+  font-size:13px;color:var(--grey);
+  display:flex;align-items:center;gap:1rem;
+}
+.contact-line a{
+  color:var(--white);text-decoration:none;font-size:15px;
+  border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:2px;
+  transition:all 0.3s;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;
+}
+.contact-line a:hover{color:var(--gold);border-color:var(--gold)}
+
+footer{
+  padding:1.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--border);
+}
+footer p{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#222}
+.foot-brand{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(201,169,110,0.3);text-decoration:none}
+
+/* ── LIGHTBOX ── */
+.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.97);z-index:999;justify-content:center;align-items:center}
+.lb.open{display:flex}
+.lb img{max-width:90vw;max-height:90vh;object-fit:contain}
+.lb-x{position:absolute;top:1.8rem;right:2rem;color:var(--grey);font-size:1.8rem;cursor:pointer;background:none;border:none;transition:color 0.3s}
+.lb-x:hover{color:var(--gold)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;padding:6rem 2rem 3rem;gap:3rem}
+  .hero-img-col{justify-content:flex-start}
+  .hero-img-frame{max-width:320px}
+  .hero-socials{left:0;bottom:-0.5rem}
+  .about{grid-template-columns:1fr;gap:3rem;padding:5rem 2rem}
+  .about-img{max-width:360px}
+  .skills-sec,.portfolio-sec{padding:5rem 2rem}
+  .skills-list{grid-template-columns:1fr 1fr}
+  .project-card,.project-card.reverse{grid-template-columns:1fr;direction:ltr}
+  .project-img,.project-img-tall{aspect-ratio:16/9}
+  .project-img-grid{grid-template-columns:1fr 1fr}
+  .contact-sec{grid-template-columns:1fr;padding:5rem 2rem}
+  footer{padding:1.2rem 2rem}
+}
+@media(max-width:600px){
+  nav{padding:0.9rem 1.5rem}
+  .nav-menu a{padding:0.4rem 0.6rem;font-size:9px}
+  .skills-list{grid-template-columns:1fr}
+  .project-img-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Rojovolatiana</a>
+  <ul class="nav-menu">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-greeting">AI Content Creator</p>
+    <h1 class="hero-h1">
+      Andrianina
+      <span>Rojovolatiana</span>
+    </h1>
+    <p class="hero-role">Photographie Produit IA &nbsp;·&nbsp; Book Fashion &nbsp;·&nbsp; Contenu Digital</p>
+    <p class="hero-desc">Je crée des contenus visuels de niveau professionnel — packshots, éditoriaux mode, campagnes e-commerce — entièrement générés par IA, du brief au livrable final.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn btn-primary">Voir le portfolio</a>
+      <a href="mailto:rojoandrianina512@gmail.com" class="btn btn-ghost">Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-img-col">
+    <div class="hero-img-frame">
+      <img src="public/photo.jpg" alt="Andrianina Rojovolatiana">
+      <div class="hero-socials">
+        <p>Contact</p>
+        <a href="mailto:rojoandrianina512@gmail.com">rojoandrianina512@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img">
+    <img src="public/f3.jpg" alt="Création IA — rouge monochrome" style="object-position:center top">
+  </div>
+  <div class="about-content">
+    <p class="sec-tag">À propos</p>
+    <h2 class="about-title">L'IA au service de<br><em>l'excellence visuelle</em></h2>
+    <p class="about-text">Je suis créatrice de contenu visuel spécialisée dans les technologies d'<strong>intelligence artificielle générative</strong>. Mon approche combine sensibilité esthétique et maîtrise technique pour produire des contenus qui rivalisent avec les productions studio traditionnelles.</p>
+    <p class="about-text">J'interviens sur des projets variés — <strong>book fashion éditorial</strong>, photographie produit haut de gamme, campagnes social media — avec une cohérence visuelle forte et une capacité à m'adapter à chaque univers de marque.</p>
+    <p class="about-text">Outils maîtrisés : <strong>Claude · ChatGPT · Google AI Studio</strong> et les meilleurs générateurs d'images IA du marché.</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-sec" id="skills">
+  <div class="skills-inner">
+    <p class="sec-tag">Compétences</p>
+    <h2 class="about-title" style="color:var(--white)">Trois univers,<br><em>une maîtrise complète</em></h2>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+        <span class="tbar-title">skills.sh</span>
+      </div>
+      <div class="terminal-prompt">
+        <span class="p-user">rojo</span><span style="color:var(--grey)">@</span><span class="p-path">portfolio</span><span style="color:var(--grey)">:~$ </span>
+        <span style="color:var(--white)">print skills</span>
+      </div>
+      <div class="skills-list">
+        <div class="sk"><span class="sk-num">01</span><p class="sk-name">Book Fashion IA</p><p class="sk-desc">Shoots éditoriaux, portraits, mises en scène — direction artistique forte, rendu studio professionnel.</p></div>
+        <div class="sk"><span class="sk-num">02</span><p class="sk-name">Photographie Produit</p><p class="sk-desc">Packshot, CGI 3D, splash, lifestyle — tous secteurs : beauté, mode, bijoux, luxe, boissons, déco.</p></div>
+        <div class="sk"><span class="sk-num">03</span><p class="sk-name">Social Media & Digital</p><p class="sk-desc">Stratégie visuelle, captions, campagnes e-commerce — cohérence de marque sur tous supports.</p></div>
+        <div class="sk"><span class="sk-num">04</span><p class="sk-name">Prompt Engineering</p><p class="sk-desc">Conception avancée de prompts pour des résultats précis, reproductibles et scalables.</p></div>
+        <div class="sk"><span class="sk-num">05</span><p class="sk-name">Rédaction & Copywriting</p><p class="sk-desc">Descriptions produit, storytelling de marque, articles — assisté par les meilleurs LLMs.</p></div>
+        <div class="sk"><span class="sk-num">06</span><p class="sk-name">Contenu Vidéo</p><p class="sk-desc">Vidéos courtes pour Reels, TikTok, Stories — visuels et textes inclus.</p></div>
+      </div>
+      <div class="tools-bar">
+        <span class="tool">Claude · Anthropic</span>
+        <span class="tool">ChatGPT · OpenAI</span>
+        <span class="tool">Google AI Studio</span>
+        <span class="tool">Génération d'images IA</span>
+        <span class="tool">Direction artistique</span>
+        <span class="tool">Post-production IA</span>
+        <span class="tool">E-commerce visuel</span>
+        <span class="tool">Stratégie de contenu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-sec" id="portfolio">
+  <div class="port-header">
+    <div>
+      <p class="sec-tag">Portfolio</p>
+      <h2 class="about-title" style="color:var(--white)">Mes créations<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)">& réalisations</em></h2>
+    </div>
+    <p class="port-note">Extraits de créations · 100% IA générative</p>
+  </div>
+
+  <div class="projects">
+
+    <!-- PROJECT 1 — Book Fashion éditorial -->
+    <div class="project-card">
+      <div class="project-img" onclick="openLb(this)">
+        <img src="public/f5.jpg" alt="Blazer éditorial" style="object-position:center top">
+      </div>
+      <div class="project-info">
+        <p class="project-category">Book Fashion · Éditorial</p>
+        <h3 class="project-title">Direction artistique & portrait éditorial</h3>
+        <p class="project-desc">Création de shoots mode éditoriaux — portraits studio, street fashion, power dressing. Traitement couleur et direction artistique entièrement gérés par IA.</p>
+        <div class="project-tags">
+          <span class="ptag">Portrait studio</span>
+          <span class="ptag">N&B cinématique</span>
+          <span class="ptag">Street fashion</span>
+          <span class="ptag">Power dressing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 — Fashion grid -->
+    <div class="project-card reverse">
+      <div class="project-info">
+        <p class="project-category">Book Fashion · Collection</p>
+        <h3 class="project-title">Prêt-à-porter luxe & portrait monochrome</h3>
+        <p class="project-desc">Éditoriaux mode avec une direction artistique forte — lumière rasante architecturale, monochrome couleur, mise en scène outdoor. Chaque image est un extrait de création IA.</p>
+        <div class="project-tags">
+          <span class="ptag">Prêt-à-porter</span>
+          <span class="ptag">Monochrome</span>
+          <span class="ptag">Outdoor</span>
+          <span class="ptag">Luxe & matière</span>
+        </div>
+      </div>
+      <div class="project-img-grid" style="min-height:420px">
+        <img src="public/pret.jpg" style="object-position:center 18%" onclick="openLb(this)">
+        <img src="public/f3.jpg" style="object-position:center top" onclick="openLb(this)">
+        <img src="public/f2.jpg" style="object-position:center top" onclick="openLb(this)">
+        <img src="public/f4.jpg" style="object-position:center top" onclick="openLb(this)">
+      </div>
+    </div>
+
+    <!-- PROJECT 3 — The Utopia -->
+    <div class="project-card">
+      <div class="project-img" onclick="openLb(this)">
+        <img src="public/utopia3.jpg" alt="The Utopia canyon" style="object-position:center center">
+      </div>
+      <div class="project-info">
+        <p class="project-category">Photographie Produit · Client</p>
+        <h3 class="project-title">The Utopia — Identité visuelle complète</h3>
+        <p class="project-desc">Création de l'ensemble des visuels produits pour la marque The Utopia AI — packshots, mises en scène luxe, rendus 3D CGI, splash dynamique et lifestyle. Images publiées sur leur site officiel.</p>
+        <div class="project-tags">
+          <span class="ptag">Pack Shot</span>
+          <span class="ptag">CGI 3D</span>
+          <span class="ptag">Mise en scène</span>
+          <span class="ptag">Luxe</span>
+        </div>
+        <div class="client-note"><span class="cdot"></span>Publié sur <a href="https://theutopia.ai" target="_blank">theutopia.ai</a></div>
+        <a href="https://theutopia.ai" target="_blank" class="project-link">Voir le site</a>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 — Produit grid -->
+    <div class="project-card reverse">
+      <div class="project-info">
+        <p class="project-category">Photographie Produit · Studio</p>
+        <h3 class="project-title">Packshot, splash & bijoux</h3>
+        <p class="project-desc">Visuels produits haute gamme — sérum beauté, bijoux dorés, boisson sparkling avec effet splash, rendu 3D CGI en lévitation. Chaque image est conçue pour un usage e-commerce ou social media immédiat.</p>
+        <div class="project-tags">
+          <span class="ptag">Packshot</span>
+          <span class="ptag">Splash dynamique</span>
+          <span class="ptag">Bijoux</span>
+          <span class="ptag">E-commerce</span>
+        </div>
+      </div>
+      <div class="project-img-grid" style="min-height:420px">
+        <img src="public/serum.jpg" style="object-position:center center" onclick="openLb(this)">
+        <img src="public/p2.jpg" style="object-position:center 18%" onclick="openLb(this)">
+        <img src="public/p9.jpg" style="object-position:center center" onclick="openLb(this)">
+        <img src="public/p6.jpg" style="object-position:center center" onclick="openLb(this)">
+      </div>
+    </div>
+
+    <!-- PROJECT 5 — Lifestyle & Editorial -->
+    <div class="project-card">
+      <div class="project-img-grid" style="min-height:420px">
+        <img src="public/ed.jpg" style="object-position:center 30%;grid-column:span 2" onclick="openLb(this)">
+        <img src="public/deco.jpg" style="object-position:center center" onclick="openLb(this)">
+        <img src="public/p8.jpg" style="object-position:center 25%" onclick="openLb(this)">
+      </div>
+      <div class="project-info">
+        <p class="project-category">Lifestyle & Éditorial</p>
+        <h3 class="project-title">Campagne, collection & intérieur</h3>
+        <p class="project-desc">Créations lifestyle et éditoriaux — campagne mode en mise en scène jardin, déco intérieure haussmannienne avec lumière dorée, flatlay collection été. Contenu prêt pour publication.</p>
+        <div class="project-tags">
+          <span class="ptag">Campagne mode</span>
+          <span class="ptag">Déco intérieure</span>
+          <span class="ptag">Flatlay</span>
+          <span class="ptag">Lifestyle</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="contact-left">
+    <p class="sec-tag">Contact</p>
+    <h2 class="contact-title">Travaillons<br><em>ensemble</em></h2>
+  </div>
+  <div class="contact-right">
+    <div class="contact-line">
+      <span>Email</span>
+      <a href="mailto:rojoandrianina512@gmail.com">rojoandrianina512@gmail.com</a>
+    </div>
+    <div class="contact-line">
+      <span>Références</span>
+      <a href="https://theutopia.ai" target="_blank">theutopia.ai</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="foot-brand" href="#">Rojovolatiana</a>
+  <p>© 2026 Andrianina Rojovolatiana · AI Content Creator</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="closeLb()">
+  <button class="lb-x" onclick="closeLb()">✕</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<script>
+function openLb(el){
+  var src = el.tagName==='IMG' ? el.src : el.querySelector('img').src;
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+</script>
+</body>
+</html>
